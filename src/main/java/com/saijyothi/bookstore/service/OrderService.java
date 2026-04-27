@@ -8,20 +8,26 @@ import com.saijyothi.bookstore.dto.TrackingInfoResponse;
 import com.saijyothi.bookstore.dto.TrackingMilestoneResponse;
 import com.saijyothi.bookstore.entity.AppUser;
 import com.saijyothi.bookstore.entity.CartItem;
+import com.saijyothi.bookstore.entity.Book;
 import com.saijyothi.bookstore.entity.Order;
 import com.saijyothi.bookstore.entity.OrderItem;
 import com.saijyothi.bookstore.entity.OrderStatus;
+import com.saijyothi.bookstore.entity.PaymentStatus;
 import com.saijyothi.bookstore.exception.BookOutOfStockException;
 import com.saijyothi.bookstore.exception.EmptyCartException;
 import com.saijyothi.bookstore.exception.InsufficientStockException;
 import com.saijyothi.bookstore.exception.OrderNotFoundException;
 import com.saijyothi.bookstore.exception.UserNotFoundException;
+import com.saijyothi.bookstore.repository.BookRepository;
 import com.saijyothi.bookstore.repository.CartItemRepository;
 import com.saijyothi.bookstore.repository.OrderRepository;
 import com.saijyothi.bookstore.repository.UserRepository;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -32,14 +38,17 @@ public class OrderService {
     private final OrderRepository orderRepository;
     private final UserRepository userRepository;
     private final CartItemRepository cartItemRepository;
+    private final BookRepository bookRepository;
 
     public OrderService(
             OrderRepository orderRepository,
             UserRepository userRepository,
-            CartItemRepository cartItemRepository) {
+            CartItemRepository cartItemRepository,
+            BookRepository bookRepository) {
         this.orderRepository = orderRepository;
         this.userRepository = userRepository;
         this.cartItemRepository = cartItemRepository;
+        this.bookRepository = bookRepository;
     }
 
     public OrderResponse checkout(Long userId, CheckoutRequest request) {
@@ -79,6 +88,7 @@ public class OrderService {
         order.setState(request.state().trim());
         order.setPincode(request.pincode().trim());
         order.setPaymentMethod(request.paymentMethod().trim());
+        order.setPaymentStatus(PaymentStatus.PENDING);
 
         List<OrderItem> orderItems = cartItems.stream().map(cartItem -> {
             OrderItem item = new OrderItem();
@@ -91,12 +101,16 @@ public class OrderService {
             item.setImage(cartItem.getBook().getImage());
             item.setQuantity(cartItem.getQuantity());
             return item;
-        }).toList();
+        }).collect(Collectors.toList());
 
         order.setItems(orderItems);
+        order.setCreatedAt(Instant.now());  // Ensure createdAt is set at instance creation time
         Order savedOrder = orderRepository.save(order);
-        cartItems.forEach(cartItem -> cartItem.getBook().setStock(cartItem.getBook().getStock() - cartItem.getQuantity()));
-        cartItemRepository.deleteAllByUserId(userId);
+
+        if (isCashOnDelivery(request.paymentMethod())) {
+            finalizeOrder(savedOrder, false);
+        }
+
         return toResponse(savedOrder);
     }
 
@@ -144,6 +158,53 @@ public class OrderService {
                 customerInfo,
                 items,
                 buildTracking(order));
+    }
+
+    public Order finalizeOrderAfterSuccessfulPayment(Long userId, Long orderId) {
+        Order order = orderRepository.findByIdAndUserId(orderId, userId)
+                .orElseThrow(() -> new OrderNotFoundException(orderId));
+
+        return finalizeOrder(order, true);
+    }
+
+    private Order finalizeOrder(Order order, boolean markPaymentCompleted) {
+        if (markPaymentCompleted && order.getPaymentStatus() == PaymentStatus.COMPLETED) {
+            return order;
+        }
+
+        Map<Long, Book> booksById = bookRepository.findAllById(
+                        order.getItems().stream().map(OrderItem::getBookId).distinct().toList())
+                .stream()
+                .collect(Collectors.toMap(Book::getId, Function.identity()));
+
+        for (OrderItem item : order.getItems()) {
+            Book book = booksById.get(item.getBookId());
+            if (book == null || book.getStock() <= 0) {
+                throw new BookOutOfStockException(item.getTitle());
+            }
+            if (item.getQuantity() > book.getStock()) {
+                throw new InsufficientStockException(item.getTitle());
+            }
+        }
+
+        for (OrderItem item : order.getItems()) {
+            Book book = booksById.get(item.getBookId());
+            book.setStock(book.getStock() - item.getQuantity());
+        }
+
+        cartItemRepository.deleteAllByUserIdAndBookIdIn(
+                order.getUser().getId(),
+                order.getItems().stream().map(OrderItem::getBookId).distinct().toList());
+
+        if (markPaymentCompleted) {
+            order.setPaymentStatus(PaymentStatus.COMPLETED);
+        }
+        order.setUpdatedAt(Instant.now());
+        return orderRepository.save(order);
+    }
+
+    private boolean isCashOnDelivery(String paymentMethod) {
+        return "cod".equalsIgnoreCase(paymentMethod.trim());
     }
 
     private TrackingInfoResponse buildTracking(Order order) {

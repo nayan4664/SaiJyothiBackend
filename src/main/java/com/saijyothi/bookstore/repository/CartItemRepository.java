@@ -16,5 +16,7 @@ public interface CartItemRepository extends JpaRepository<CartItem, Long> {
 
     void deleteAllByUserId(Long userId);
 
+    void deleteAllByUserIdAndBookIdIn(Long userId, List<Long> bookIds);
+
     void deleteAllByBookId(Long bookId);
 }

@@ -8,6 +8,7 @@ C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\s
 C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\controller\CartController.java
 C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\controller\HealthController.java
 C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\controller\OrderController.java
+C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\controller\PaymentController.java
 C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\controller\ProfileController.java
 C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\controller\ReviewController.java
 C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\controller\StoreContentController.java
@@ -32,6 +33,11 @@ C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\s
 C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\dto\OrderResponse.java
 C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\dto\OrderStatusUpdateRequest.java
 C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\dto\PasswordChangeRequest.java
+C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\dto\PaymentFailureRequest.java
+C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\dto\PaymentInitiateRequest.java
+C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\dto\PaymentInitiateResponse.java
+C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\dto\PaymentVerifyRequest.java
+C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\dto\PaymentVerifyResponse.java
 C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\dto\ProfileRequest.java
 C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\dto\ProfileResponse.java
 C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\dto\RegisterRequest.java
@@ -52,6 +58,7 @@ C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\s
 C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\entity\Order.java
 C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\entity\OrderItem.java
 C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\entity\OrderStatus.java
+C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\entity\PaymentStatus.java
 C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\entity\Review.java
 C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\entity\UserRole.java
 C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\entity\WishlistItem.java
@@ -62,6 +69,8 @@ C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\s
 C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\exception\GlobalExceptionHandler.java
 C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\exception\InsufficientStockException.java
 C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\exception\OrderNotFoundException.java
+C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\exception\PaymentFailedException.java
+C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\exception\PaymentVerificationException.java
 C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\exception\ReviewNotFoundException.java
 C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\exception\UserAlreadyExistsException.java
 C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\exception\UserNotFoundException.java
@@ -79,8 +88,11 @@ C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\s
 C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\service\AuthService.java
 C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\service\BookService.java
 C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\service\CartService.java
+C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\service\EmailService.java
 C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\service\OrderService.java
+C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\service\PaymentService.java
 C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\service\ProfileService.java
+C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\service\RazorpayService.java
 C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\service\ReviewService.java
 C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\service\StoreContentService.java
 C:\Users\11\Downloads\Build E-Commerce Frontend Demo\backend\src\main\java\com\saijyothi\bookstore\service\WishlistService.java

@@ -91,13 +91,27 @@ public class GlobalExceptionHandler {
                 Map.of());
     }
 
+    @ExceptionHandler(PaymentFailedException.class)
+    public ResponseEntity<ApiError> handlePaymentFailed(
+            PaymentFailedException exception, HttpServletRequest request) {
+        return buildError(HttpStatus.PAYMENT_REQUIRED, exception.getMessage(), request.getRequestURI(), Map.of());
+    }
+
+    @ExceptionHandler(PaymentVerificationException.class)
+    public ResponseEntity<ApiError> handlePaymentVerificationFailed(
+            PaymentVerificationException exception, HttpServletRequest request) {
+        return buildError(HttpStatus.BAD_REQUEST, exception.getMessage(), request.getRequestURI(), Map.of());
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiError> handleGenericException(Exception exception, HttpServletRequest request) {
+        // Print stacktrace to help diagnose unexpected server errors during development
+        exception.printStackTrace();
         return buildError(
-                HttpStatus.INTERNAL_SERVER_ERROR,
-                exception.getMessage(),
-                request.getRequestURI(),
-                Map.of());
+            HttpStatus.INTERNAL_SERVER_ERROR,
+            exception.getClass().getName() + (exception.getMessage() != null ? ": " + exception.getMessage() : ""),
+            request.getRequestURI(),
+            Map.of());
     }
 
     private ResponseEntity<ApiError> buildError(

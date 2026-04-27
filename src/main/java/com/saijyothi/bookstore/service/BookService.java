@@ -110,7 +110,8 @@ public class BookService {
                 book.getIsbn(),
                 book.getPages(),
                 book.getPublisher(),
-                book.getLanguage());
+                book.getLanguage(),
+                book.getStock());
     }
 
     @Component

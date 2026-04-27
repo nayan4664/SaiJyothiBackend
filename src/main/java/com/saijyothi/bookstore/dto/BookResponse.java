@@ -14,5 +14,6 @@ public record BookResponse(
         String isbn,
         Integer pages,
         String publisher,
-        String language) {
+        String language,
+        Integer stock) {
 }
